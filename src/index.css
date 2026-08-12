@@ -1,0 +1,671 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+/* ── Animatable custom properties (CSS @property for theme transitions) ─── */
+@property --vt-bg        { syntax: '<color>'; inherits: true;  initial-value: #0C0C0C; }
+@property --vt-fg        { syntax: '<color>'; inherits: true;  initial-value: #EDECE7; }
+@property --vt-muted     { syntax: '<color>'; inherits: true;  initial-value: #5C5C5C; }
+@property --vt-dim       { syntax: '<color>'; inherits: true;  initial-value: #2A2A2A; }
+@property --vt-border    { syntax: '<color>'; inherits: true;  initial-value: #1C1C1C; }
+@property --vt-border-mid{ syntax: '<color>'; inherits: true;  initial-value: #2E2E2E; }
+@property --vt-surface   { syntax: '<color>'; inherits: true;  initial-value: #141414; }
+@property --vt-surface-2 { syntax: '<color>'; inherits: true;  initial-value: #0F0F0F; }
+@property --vt-cta-fg    { syntax: '<color>'; inherits: true;  initial-value: #141414; }
+@property --vt-cta-bg    { syntax: '<color>'; inherits: true;  initial-value: #EDECE7; }
+@property --vt-cursor-ring   { syntax: '<color>'; inherits: true; initial-value: rgba(237,236,231,0.38); }
+@property --vt-cursor-active { syntax: '<color>'; inherits: true; initial-value: rgba(237,236,231,0.85); }
+@property --vt-cursor-dot    { syntax: '<color>'; inherits: true; initial-value: #EDECE7; }
+
+/* ── Theme transition: applied during toggle, removed after ────────────── */
+html.vt-theme-transitioning {
+  transition:
+    --vt-bg 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-fg 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-muted 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-dim 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-border 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-border-mid 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-surface 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-surface-2 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-cta-fg 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-cta-bg 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-cursor-ring 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-cursor-active 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    --vt-cursor-dot 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Design tokens ─────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --vt-bg:          #0C0C0C;
+  --vt-fg:          #EDECE7;
+  --vt-muted:       #5C5C5C;
+  --vt-dim:         #2A2A2A;
+  --vt-border:      #1C1C1C;
+  --vt-border-mid:  #2E2E2E;
+  --vt-surface:     #141414;
+  --vt-surface-2:   #0F0F0F;
+  --vt-accent:      #3D7A5F;
+  --vt-accent-dark: #2A5C45;
+  --vt-accent-amber:#8C7A3A;
+  --vt-accent-red:  #7A3D3D;
+  --vt-success:     #3D7A5F;
+  --vt-nav-bg:      rgba(12,12,12,0.97);
+  --vt-nav-bg-top:  rgba(12,12,12,0.82);
+  --vt-mega-bg:     rgba(10,10,10,0.98);
+  --vt-mega-border: rgba(255,255,255,0.06);
+  --vt-grain-op:    0.038;
+  --vt-grid-line:   rgba(255,255,255,0.022);
+  --vt-cta-fg:      #141414;
+  --vt-cta-bg:      #EDECE7;
+  --vt-cursor-ring:   rgba(237, 236, 231, 0.38);
+  --vt-cursor-active: rgba(237, 236, 231, 0.85);
+  --vt-cursor-dot:    #EDECE7;
+}
+
+[data-theme="light"] {
+  --vt-bg:          #F5F4EF;
+  --vt-fg:          #111110;
+  --vt-muted:       #7A7A72;
+  --vt-dim:         #C8C7C2;
+  --vt-border:      #DDDCD6;
+  --vt-border-mid:  #C8C7C2;
+  --vt-surface:     #ECEAE4;
+  --vt-surface-2:   #F0EFE9;
+  --vt-accent:      #2E6B4F;
+  --vt-accent-dark: #1E5038;
+  --vt-accent-amber:#7A6A2A;
+  --vt-accent-red:  #6A2D2D;
+  --vt-success:     #2E6B4F;
+  --vt-nav-bg:      rgba(245,244,239,0.97);
+  --vt-nav-bg-top:  rgba(245,244,239,0.86);
+  --vt-mega-bg:     rgba(242,241,236,0.99);
+  --vt-mega-border: rgba(0,0,0,0.08);
+  --vt-grain-op:    0.022;
+  --vt-grid-line:   rgba(0,0,0,0.028);
+  --vt-cta-fg:      #F5F4EF;
+  --vt-cta-bg:      #111110;
+  --vt-cursor-ring:   rgba(17, 17, 16, 0.38);
+  --vt-cursor-active: rgba(17, 17, 16, 0.85);
+  --vt-cursor-dot:    #111110;
+}
+
+/* ══════════════════════════════════════════════════════
+   VELLUM TECH — MOTION DESIGN SYSTEM
+   Every timed interaction belongs to this vocabulary.
+   GPU-accelerated: only transform + opacity + filter.
+   ══════════════════════════════════════════════════════ */
+
+/* ── Motion tokens ─────────────────────────────────── */
+:root {
+  /* Duration scale — named by intent */
+  --vt-dur-micro:    80ms;
+  --vt-dur-fast:     140ms;
+  --vt-dur-base:     220ms;
+  --vt-dur-enter:    360ms;
+  --vt-dur-complex:  520ms;
+  --vt-dur-hero:     760ms;
+  --vt-dur-crawl:    1200ms;
+
+  /* Easing vocabulary — one purpose each */
+  --vt-ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --vt-ease-in:     cubic-bezier(0.55, 0, 1, 0.45);
+  --vt-ease-inout:  cubic-bezier(0.76, 0, 0.24, 1);
+  --vt-ease-hover:  cubic-bezier(0.25, 1, 0.5, 1);
+  --vt-ease-spring: cubic-bezier(0.34, 1.52, 0.64, 1);
+
+  /* Stagger base unit */
+  --vt-stagger-unit: 65ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vt-dur-micro:   0ms;
+    --vt-dur-fast:    0ms;
+    --vt-dur-base:    0ms;
+    --vt-dur-enter:   0ms;
+    --vt-dur-complex: 0ms;
+    --vt-dur-hero:    0ms;
+    --vt-dur-crawl:   0ms;
+  }
+}
+
+/* ── Base ──────────────────────────────────────────── */
+html {
+  background: var(--vt-bg);
+  color: var(--vt-fg);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  transition: background 0.36s ease, color 0.36s ease;
+}
+
+body { margin: 0; padding: 0; background: var(--vt-bg); transition: background 0.36s ease; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+::-webkit-scrollbar { width: 4px; background: transparent; }
+::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 2px; }
+
+::selection { background: var(--vt-fg); color: var(--vt-bg); }
+
+/* Light mode nav underline */
+[data-theme="light"] .nav-link-inner::after { background: var(--vt-fg); }
+
+button { cursor: pointer; }
+
+input, textarea, select {
+  outline: none;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Typography helpers ────────────────────────────── */
+.font-display { font-family: 'Barlow Condensed', sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Visual depth utilities ────────────────────────── */
+/* Fine engineering grid overlay */
+.vt-grid-bg {
+  background-image:
+    linear-gradient(var(--vt-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vt-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Accent glow halo */
+.vt-glow-accent {
+  box-shadow: 0 0 80px rgba(61,122,95,0.06), 0 0 160px rgba(61,122,95,0.03);
+}
+
+/* Blueprint horizontal rule */
+.vt-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #1C1C1C 20%, #1C1C1C 80%, transparent);
+}
+
+/* Ambient section gradient */
+.vt-ambient-top {
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(61,122,95,0.06) 0%, transparent 70%);
+}
+
+/* ══════════════════════════════════════════════════════
+   MOTION KEYFRAME LIBRARY
+   All keyframes in one place. Named consistently.
+   GPU-safe: only transform + opacity + filter.
+   ══════════════════════════════════════════════════════ */
+
+/* ── Entrance family ─────────────────────────────────── */
+
+/* Hero: lines rise from below the clip boundary */
+@keyframes vt-line-rise {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+
+/* Fade up: most section/card entrances */
+@keyframes vt-fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade down: dropdown, mega menu entrances */
+@keyframes vt-fade-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade only: tooltips, overlays, subtle labels */
+@keyframes vt-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Fade with blur: loading screen, modal */
+@keyframes vt-fade-blur {
+  from { opacity: 0; filter: blur(5px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+/* Slide from left: step indicators, process items */
+@keyframes vt-slide-left {
+  from { opacity: 0; transform: translateX(-22px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Slide from right: toast, panel edge */
+@keyframes vt-slide-right {
+  from { opacity: 0; transform: translateX(22px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale in: modals, command palette, tooltips */
+@keyframes vt-scale-in {
+  from { opacity: 0; transform: scale(0.95) translateY(-6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Stat pop: number reveals, KPI tiles */
+@keyframes vt-stat-pop {
+  0%   { opacity: 0; transform: scale(0.88) translateY(14px); }
+  70%  { transform: scale(1.02) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Number reveal: counters scrolling up from below */
+@keyframes vt-num-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Drawing family ──────────────────────────────────── */
+
+/* Horizontal line expand (rules, underlines) */
+@keyframes vt-line-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Vertical line draw (timeline, step connectors) */
+@keyframes vt-line-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* Clip reveal horizontal (heading masks) */
+@keyframes vt-clip-x {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+/* Dot pop (timeline dots, status indicators) */
+@keyframes vt-dot-pop {
+  0%   { transform: scale(0); }
+  65%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* ── Continuous family ───────────────────────────────── */
+
+/* Marquee ticker */
+@keyframes vt-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Skeleton shimmer */
+@keyframes vt-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Spinner */
+@keyframes vt-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Pulse (status dot, live indicator) */
+@keyframes vt-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.88); }
+}
+
+/* Ping (notification ring) */
+@keyframes vt-ping {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Scroll bounce (scroll hint indicator) */
+@keyframes vt-bounce-y {
+  0%, 100% { transform: translateY(0);  opacity: 0.45; }
+  50%       { transform: translateY(5px); opacity: 1; }
+}
+
+/* Grain shift (noise texture) */
+@keyframes vt-grain {
+  0%  { transform: translate(0, 0); }
+  20% { transform: translate(-1%, -2%); }
+  40% { transform: translate(1%, 0); }
+  60% { transform: translate(-1%, 1%); }
+  80% { transform: translate(1%, -1%); }
+  100%{ transform: translate(0, 0); }
+}
+
+/* ── Exit / leave family ─────────────────────────────── */
+
+/* Loading screen exit */
+@keyframes vt-exit-up {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-16px); }
+}
+
+/* Toast exit */
+@keyframes vt-toast-out {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(24px); }
+}
+
+/* Toast progress bar */
+@keyframes vt-progress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ── Legacy aliases (for any references not yet migrated) ── */
+@keyframes lineReveal    { from { transform: translateY(108%); } to { transform: translateY(0); } }
+@keyframes fadeUp        { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeBlur      { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
+@keyframes lineExpand    { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes marquee       { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes slideDown     { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes statPop       { 0% { opacity: 0; transform: scale(0.92) translateY(12px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes shimmer       { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+@keyframes clipRevealH   { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0% 0 0); } }
+@keyframes scaleIn       { from { opacity: 0; transform: scale(0.96) translateY(-6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes slideFromLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes lineDrawV     { from { transform: scaleY(0); transform-origin: top; } to { transform: scaleY(1); transform-origin: top; } }
+@keyframes scrollBounce  { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(5px); opacity: 1; } }
+@keyframes toastEnter    { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastExit     { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(20px); } }
+@keyframes toastProgress { from { transform: scaleX(1); transform-origin: left; } to { transform: scaleX(0); transform-origin: left; } }
+@keyframes loadingExit   { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-14px); } }
+@keyframes numReveal     { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dotPop        { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+@keyframes stepReveal    { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes spin          { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes grainShift    { 0% { transform: translate(0, 0); } 20% { transform: translate(-1%, -2%); } 40% { transform: translate(1%, 0); } 60% { transform: translate(-1%, 1%); } 80% { transform: translate(1%, -1%); } 100% { transform: translate(0, 0); } }
+
+/* ══════════════════════════════════════════════════════
+   MOTION UTILITY CLASSES
+   Composable, stateless. Apply via className.
+   ══════════════════════════════════════════════════════ */
+
+/* ── Scroll-reveal base states ───────────────────────── */
+/* All hidden until .vt-enter is added by the observer hook */
+.vt-fade-up-init {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity   var(--vt-dur-enter) var(--vt-ease-out),
+    transform var(--vt-dur-enter) var(--vt-ease-out);
+}
+.vt-fade-left-init {
+  opacity: 0;
+  transform: translateX(-22px);
+  transition:
+    opacity   var(--vt-dur-enter) var(--vt-ease-out),
+    transform var(--vt-dur-enter) var(--vt-ease-out);
+}
+.vt-fade-init {
+  opacity: 0;
+  transition: opacity var(--vt-dur-enter) var(--vt-ease-out);
+}
+.vt-scale-init {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity   var(--vt-dur-enter) var(--vt-ease-out),
+    transform var(--vt-dur-enter) var(--vt-ease-out);
+}
+
+/* Entered state (JS adds .vt-enter) */
+.vt-fade-up-init.vt-enter,
+.vt-fade-left-init.vt-enter,
+.vt-fade-init.vt-enter,
+.vt-scale-init.vt-enter {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delay utilities */
+.vt-d1 { transition-delay: calc(var(--vt-stagger-unit) * 1) !important; }
+.vt-d2 { transition-delay: calc(var(--vt-stagger-unit) * 2) !important; }
+.vt-d3 { transition-delay: calc(var(--vt-stagger-unit) * 3) !important; }
+.vt-d4 { transition-delay: calc(var(--vt-stagger-unit) * 4) !important; }
+.vt-d5 { transition-delay: calc(var(--vt-stagger-unit) * 5) !important; }
+.vt-d6 { transition-delay: calc(var(--vt-stagger-unit) * 6) !important; }
+.vt-d7 { transition-delay: calc(var(--vt-stagger-unit) * 7) !important; }
+.vt-d8 { transition-delay: calc(var(--vt-stagger-unit) * 8) !important; }
+
+/* ── Hover interaction classes ───────────────────────── */
+
+/* Lift: cards, image containers, secondary buttons */
+.vt-lift {
+  transition: transform var(--vt-dur-fast) var(--vt-ease-hover);
+  will-change: transform;
+}
+.vt-lift:hover  { transform: translateY(-2px); }
+.vt-lift:active { transform: translateY(0) scale(0.98); }
+
+/* Press: primary CTA buttons */
+.vt-press {
+  transition: transform var(--vt-dur-micro) var(--vt-ease-spring);
+  will-change: transform;
+}
+.vt-press:active { transform: scale(0.97); }
+
+/* Card hover: lift + subtle border brighten */
+.vt-card-hover {
+  transition:
+    transform    var(--vt-dur-fast)  var(--vt-ease-hover),
+    border-color var(--vt-dur-base)  var(--vt-ease-inout),
+    box-shadow   var(--vt-dur-fast)  var(--vt-ease-hover);
+  will-change: transform;
+}
+.vt-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--vt-border-mid) !important;
+}
+
+/* Image scale on hover (must be inside overflow:hidden parent) */
+.vt-img-scale {
+  transition: transform var(--vt-dur-complex) var(--vt-ease-out);
+  will-change: transform;
+}
+.vt-img-scale:hover { transform: scale(1.04); }
+
+/* Link arrow slide */
+.vt-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap var(--vt-dur-fast) var(--vt-ease-hover);
+}
+.vt-arrow:hover { gap: 12px; }
+.vt-arrow > .arrow-glyph {
+  transition: transform var(--vt-dur-fast) var(--vt-ease-hover);
+}
+.vt-arrow:hover > .arrow-glyph { transform: translateX(3px); }
+
+/* Underline draw (nav links, footer links) */
+.vt-underline {
+  position: relative;
+}
+.vt-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--vt-dur-base) var(--vt-ease-out);
+}
+.vt-underline:hover::after,
+.vt-underline.active::after { transform: scaleX(1); }
+
+/* ── Skeleton / loading states ───────────────────────── */
+.vt-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--vt-surface)     0%,
+    var(--vt-border-mid)  45%,
+    var(--vt-border-mid)  55%,
+    var(--vt-surface)     100%
+  );
+  background-size: 200% 100%;
+  animation: vt-shimmer 1.6s var(--vt-ease-inout) infinite;
+}
+
+/* Live pulse dot (status indicator) */
+.vt-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--vt-accent);
+}
+.vt-live-dot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--vt-accent);
+  opacity: 0;
+  animation: vt-ping 2s var(--vt-ease-out) infinite;
+}
+
+/* Spinner */
+.vt-spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--vt-border-mid);
+  border-top-color: var(--vt-fg);
+  border-radius: 50%;
+  animation: vt-spin 0.7s linear infinite;
+  will-change: transform;
+}
+
+/* ── Focus ring ──────────────────────────────────────── */
+/* Applied to interactive elements for keyboard nav */
+.vt-focus:focus-visible {
+  outline: 1.5px solid var(--vt-accent);
+  outline-offset: 3px;
+}
+
+/* ── Form field ──────────────────────────────────────── */
+.vt-field {
+  transition:
+    border-color var(--vt-dur-base) var(--vt-ease-inout),
+    box-shadow   var(--vt-dur-base) var(--vt-ease-inout);
+}
+.vt-field:focus {
+  border-color: var(--vt-accent) !important;
+  box-shadow: 0 0 0 2px rgba(61,122,95,0.12);
+}
+.vt-field:focus-within {
+  border-color: var(--vt-accent) !important;
+  box-shadow: 0 0 0 2px rgba(61,122,95,0.12);
+}
+
+/* ── Tooltip ─────────────────────────────────────────── */
+.vt-tooltip {
+  animation: vt-fade-up var(--vt-dur-fast) var(--vt-ease-out) both;
+}
+.vt-tooltip-leave {
+  animation: vt-fade var(--vt-dur-fast) var(--vt-ease-in) reverse both;
+}
+
+/* ── Chart entrance ──────────────────────────────────── */
+/* Applied to chart wrapper — stagger children */
+.vt-chart-enter .recharts-bar-rectangle,
+.vt-chart-enter .recharts-area-area {
+  animation: vt-fade-up var(--vt-dur-complex) var(--vt-ease-out) both;
+}
+
+/* ── Dropdown / mega menu ────────────────────────────── */
+.vt-dropdown-enter {
+  animation: vt-fade-down var(--vt-dur-base) var(--vt-ease-out) both;
+  transform-origin: top center;
+}
+.vt-dropdown-leave {
+  animation: vt-fade var(--vt-dur-fast) var(--vt-ease-in) reverse both;
+}
+
+/* ── Page content wrapper ────────────────────────────── */
+/* Applied at the App level — page transitions */
+.vt-page-enter {
+  animation: vt-fade-up var(--vt-dur-complex) var(--vt-ease-out) both;
+}
+.vt-page-exit {
+  animation: vt-exit-up var(--vt-dur-base) var(--vt-ease-in) both;
+}
+
+/* ── Scroll indicator ────────────────────────────────── */
+.vt-scroll-hint {
+  animation: vt-bounce-y 2.4s var(--vt-ease-inout) infinite;
+}
+
+/* ── Marquee ───────────────────────────────────────── */
+.marquee-track { overflow: hidden; white-space: nowrap; }
+.marquee-inner {
+  display: inline-flex;
+  animation: marquee 32s linear infinite;
+}
+
+/* ── Nav utility classes ───────────────────────────── */
+.nav-hide-mobile { display: flex; }
+.nav-hamburger   { display: none !important; }
+.nav-center      { display: flex; }
+
+/* Nav active link underline */
+.nav-link-inner {
+  position: relative;
+}
+.nav-link-inner::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #EDECE7;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.16,1,0.3,1);
+}
+.nav-link-inner.active::after,
+.nav-link-inner:hover::after {
+  transform: scaleX(1);
+}
+
+/* ── Toast classes ─────────────────────────────────── */
+.toast-item { animation: vt-slide-right var(--vt-dur-base) var(--vt-ease-out) both; }
+.toast-exit { animation: vt-toast-out  var(--vt-dur-fast) var(--vt-ease-in) both; }
+
+/* ── Reveal on scroll ──────────────────────────────── */
+.reveal,
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.is-visible,
+.reveal-ready.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive helpers ────────────────────────────── */
+@media (max-width: 960px) {
+  .nav-hide-mobile { display: none !important; }
+  .nav-hamburger   { display: flex !important; }
+  .nav-center      { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ── Custom Cursor ── */
+body.custom-cursor, body.custom-cursor * {
+  cursor: none !important;
+}
+
